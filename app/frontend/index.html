@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Document Service</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Document Service</h1>
+    <div class="header-actions">
+      <button id="toggleTheme" class="ghost small">Toggle theme</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Upload -->
+    <section class="card">
+      <h2>Upload</h2>
+      <div id="dropZone" class="dropzone">
+        <div>
+          <strong>Drag & drop</strong> a file here or
+          <label class="link like-button">
+            browse<input type="file" id="fileInput" hidden />
+          </label>
+        </div>
+        <div id="filePreview" class="muted small"></div>
+        <div id="uploadProgress" class="progress hidden">
+          <div class="bar" style="width:0%"></div>
+        </div>
+        <div class="row mt-8">
+          <button id="uploadBtn">Upload</button>
+          <span id="uploadStatus" class="muted small"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <section class="grid-2">
+      <div class="card">
+        <h2>Search</h2>
+        <form id="searchForm" class="row">
+          <input type="text" id="searchQuery" placeholder="e.g., invoice total" />
+          <button type="submit">Search</button>
+        </form>
+        <div id="searchLoader" class="spinner hidden"></div>
+        <ul id="searchResults" class="list"></ul>
+        <div id="searchEmpty" class="empty muted small hidden">No results yet — try “invoice”, “total”, or a company name.</div>
+      </div>
+
+      <div class="card">
+        <h2>Ask</h2>
+        <form id="askForm" class="row">
+          <input type="text" id="askQuery" placeholder="Ask about your documents…" />
+          <button type="submit">Ask</button>
+        </form>
+        <div id="askLoader" class="spinner hidden"></div>
+        <div id="askAnswer" class="answer"></div>
+      </div>
+    </section>
+
+    <!-- Documents -->
+    <section class="card">
+      <div class="row space-between">
+        <h2>Documents</h2>
+        <div class="row gap-8">
+          <button id="refreshDocs" class="ghost">Refresh</button>
+        </div>
+      </div>
+      <div id="docsLoader" class="spinner"></div>
+      <ul id="docsList" class="list hidden"></ul>
+      <div id="docsEmpty" class="empty muted small hidden">No documents yet — upload one above.</div>
+    </section>
+
+    <!-- Drawer -->
+    <section id="docDrawer" class="drawer hidden">
+      <div class="drawer-backdrop" id="drawerBackdrop"></div>
+      <div class="drawer-content">
+        <div class="row space-between">
+          <div>
+            <h3 id="docTitle">Document</h3>
+            <div id="docMeta" class="muted small"></div>
+          </div>
+          <button id="closeDrawer" class="ghost">Close ✕</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active" data-tab="extract">Extraction</button>
+          <button class="tab" data-tab="chunks">Chunks</button>
+        </div>
+
+        <div class="tabpanes">
+          <div id="tab-extract" class="tabpane active">
+            <div class="row end">
+              <button class="ghost small" data-copy="#docExtraction">Copy JSON</button>
+            </div>
+            <pre id="docExtraction" class="code"></pre>
+          </div>
+          <div id="tab-chunks" class="tabpane">
+            <div class="row end">
+              <button class="ghost small" data-copy="#docChunks">Copy</button>
+            </div>
+            <pre id="docChunks" class="code"></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span class="muted small">Local UI · FastAPI</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

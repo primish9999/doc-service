@@ -7,7 +7,7 @@ python-multipart==0.0.9
 aiofiles==24.1.0
 requests==2.32.3
 openai>=1.40.0
-tiktoken>=0.7.0
+tiktoken==0.7.0
 pdfminer.six==20231228
-numpy==1.26.4
+numpy==1.24.4 
 

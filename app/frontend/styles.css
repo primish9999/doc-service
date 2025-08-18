@@ -1,0 +1,183 @@
+/* Theme variables */
+:root {
+  --bg: #0f1115;
+  --panel: #171a21;
+  --muted: #8b92a0;
+  --text: #e9ecf2;
+  --accent: #4f8cff;
+  --border: #242833;
+  --good: #2ecc71;
+  --warn: #f1c40f;
+  --bad: #e74c3c;
+  --chip: #202634;
+}
+:root.light {
+  --bg: #f7f8fb;
+  --panel: #ffffff;
+  --muted: #667085;
+  --text: #1f2328;
+  --accent: #2f67ff;
+  --border: #e5e7eb;
+  --chip: #f2f4f7;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font: 14px/1.4 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Layout */
+header, footer {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+footer {
+  border-top: 1px solid var(--border);
+  border-bottom: none;
+}
+header .header-actions { float: right; }
+h1 { margin: 0; font-size: 20px; }
+h2 { margin: 0 0 12px; font-size: 16px; }
+h3 { margin: 12px 0; font-size: 16px; }
+
+main { max-width: 960px; margin: 20px auto; padding: 0 20px; }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+@media (max-width: 880px) {
+  .grid-2 { grid-template-columns: 1fr; }
+}
+
+.row { display: flex; align-items: center; gap: 10px; }
+.row.space-between { justify-content: space-between; }
+.row.end { justify-content: flex-end; }
+.mt-8 { margin-top: 8px; }
+.gap-8 { gap: 8px; }
+
+/* Inputs + buttons */
+input[type="text"] {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--chip);
+  color: var(--text);
+}
+button {
+  background: var(--accent);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  color: #fff;
+  cursor: pointer;
+}
+button.ghost {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+button.small { padding: 6px 10px; font-size: 12px; }
+
+/* Dropzone */
+.dropzone {
+  border: 2px dashed var(--border);
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Lists */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.list li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+}
+.list li:hover { background: var(--chip); }
+
+/* States */
+.muted { color: var(--muted); }
+.small { font-size: 12px; }
+.hidden { display: none !important; }
+
+/* Progress bar */
+.progress { background: var(--chip); border-radius: 6px; height: 6px; margin-top: 6px; }
+.progress .bar {
+  background: var(--accent);
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.3s;
+}
+
+/* Spinner */
+.spinner {
+  width: 24px; height: 24px;
+  border: 3px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 12px auto;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* Drawer */
+.drawer {
+  position: fixed;
+  inset: 0;
+  display: flex;
+}
+.drawer-backdrop {
+  flex: 1;
+  background: rgba(0,0,0,0.5);
+}
+.drawer-content {
+  width: 420px;
+  max-width: 100%;
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Tabs */
+.tabs { display: flex; gap: 8px; margin: 12px 0; }
+.tab {
+  background: var(--chip);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+.tab.active { background: var(--accent); color: #fff; }
+.tabpane { display: none; }
+.tabpane.active { display: block; }
+
+.code {
+  background: var(--chip);
+  padding: 12px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 13px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
