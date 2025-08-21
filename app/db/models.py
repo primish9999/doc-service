@@ -54,6 +54,7 @@ class DocumentChunk(Base):
     content: Mapped[str] = mapped_column(Text, nullable=False)
     embedding: Mapped[list | None] = mapped_column(JSON, nullable=True)  # store as JSON array
     created_at = mapped_column(TIMESTAMP(timezone=True), server_default=func.now())
+    document: Mapped["Document"] = relationship(back_populates="chunks")
 
 # helper used by routes (kept here to avoid circular import with utils)
 def safe_extract_text(url: str) -> str:
